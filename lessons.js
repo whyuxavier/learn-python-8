@@ -405,3 +405,238 @@ const AUTO={
  15:[[/^\s*W\s*=\s*\d+/m,/^\s*H\s*=\s*\d+/m],/create_line\(/,c=>(c.match(/=\s*\w+\.create_rectangle\(/g)||[]).length>=2,[/def\s+\w+\s*\(\s*event\s*\)/,/["']w["']/,/["']s["']/,/["']Up["']/,/["']Down["']/],/coords\(/,/=\s*\w+\.create_text\(/],
  16:[/\.after\(\s*\d+\s*,\s*\w+\s*\)/,/dy\s*=\s*-\s*dy|dy\s*\*=\s*-\s*1/,[/find_overlapping\(|coords\(/,/dx\s*=\s*-|dx\s*\*=\s*-/],/itemconfig\(/,/coords\(\s*\w+\s*,/,/\*\s*1\.\d|\*=\s*1\.\d|\+=\s*0?\.\d/,[/==\s*5\b|>=\s*5\b/,/space/]]
 };
+
+/* Сильніші підказки для тих, кому важко почати: p — план дій, k — каркас коду з пропусками ___ (необов'язковий). */
+const HX={
+0:{p:[`У другому рядку заміни ім'я та клас на свої (усередині лапок).`,`Додай четвертий <code>print</code>: текст у лапках, кома, вираз <code>7 * 45</code> без лапок.`],
+k:`print("Вітаємо в ІТ-студії!")
+print("Новий розробник: ___, ___ клас")
+print("Уроків сьогодні:", 7)
+print("Хвилин навчання:", ___ * ___)`},
+1:{p:[`Першим рядком напиши коментар: <code># ...</code> — що робить програма.`,`Після дати додай два <code>print</code>: час початку й місце.`,`Повтори рамку <code>"*" * 28</code>.`,`Останній рядок — запрошення.`],
+k:`# ___
+print("*" * 28)
+print("   ШКІЛЬНИЙ ТУРНІР З ШАХІВ")
+print("*" * 28)
+print("Дата: ", end="")
+print(21, 11, 2026, sep=".")
+print("Початок о ___")
+print("Місце: ___")
+print(___ * 28)
+print("___")`},
+2:{p:[`Рядок 2: заголовок має закінчуватися лапками перед дужкою.`,`Рядок 5: подивись уважно на назву команди — літери переставлено.`,`Рядок 6: перед <code>print</code> зайвий пробіл — рядок має починатися з самого краю.`,`Рядок 7: у кінці бракує однієї дужки.`,`Останній рядок: текст і число не можна склеїти через <code>+</code>. Напиши число 4 всередині тексту, а <code>4 * 45</code> — після коми.`],
+k:`print("Уроків: 4, хвилин навчання:", ___ * ___)`},
+3:{p:[`Ціну квитка теж перетвори на число: <code>int(input(...))</code>.`,`Запитай оренду автобуса: <code>bus = int(input(...))</code>.`,`Загальна вартість: квитки × учні + автобус.`,`З одного учня: <code>round(total / students, 2)</code>.`,`Виведи обидва числа.`],
+k:`students = int(input("Скільки учнів їде? "))
+ticket = int(input("Ціна квитка до музею, грн: "))
+bus = ___
+total = ticket * students + ___
+per_student = round(___ / ___, 2)
+print("Загальна вартість:", total, "грн")
+print("З кожного учня:", ___, "грн")`},
+4:{p:[`Запитай клас і школу — ще два <code>input</code>.`,`Після верхньої рамки — рядок олімпіади по центру: <code>f"{'ОЛІМПІАДА З ІНФОРМАТИКИ':^30}"</code>.`,`Після імені — клас і школа, так само <code>:^30</code>.`],
+k:`name = input("Ім'я: ")
+surname = input("Прізвище: ")
+grade = input("___")
+school = input("___")
+print("=" * 30)
+print(f"{'ОЛІМПІАДА З ІНФОРМАТИКИ':^30}")
+print(f"{surname.upper():^30}")
+print(f"{name.title():^30}")
+print(f"{___:^30}")
+print(f"{___:^30}")
+print("=" * 30)`},
+5:{p:[`Перша гілка вже є: <code>if t &lt; 18</code>.`,`Друга: <code>elif t &lt;= 24:</code> — комфортно.`,`Третя: <code>elif t &lt;= 28:</code> — тепло.`,`Решта — <code>else:</code> — спекотно.`,`У кожній гілці — <code>print</code> зі станом і порадою.`],
+k:`t = float(input("Температура в класі, °C: "))
+if t < 18:
+    print("Холодно. Увімкніть обігрів і зачиніть вікна.")
+elif t <= ___:
+    print("Комфортно. ___")
+elif t <= ___:
+    print("Тепло. ___")
+___:
+    print("Спекотно. ___")`},
+6:{p:[`Додай третє питання: <code>has_consent = input(...) == "так"</code>.`,`У головну умову допиши <code>and (has_consent or age &gt;= 16)</code>.`,`Замість простого else — причини: <code>elif not has_cert:</code>, потім вік, наприкінці <code>else</code> — згода.`],
+k:`age = int(input("Вік: "))
+has_cert = input("Довідка від лікаря є? (так/ні): ") == "так"
+has_consent = input("___") == "___"
+if 10 <= age <= 17 and has_cert and (___ or age >= ___):
+    print("Допущено до змагань!")
+elif not ___:
+    print("Не допущено: потрібна довідка від лікаря")
+elif not 10 <= age <= 17:
+    print("Не допущено: вік має бути від 10 до 17 років")
+else:
+    print("Не допущено: потрібна згода батьків")`},
+7:{p:[`Запитай перерву, години й хвилини початку — три <code>int(input(...))</code>.`,`Початок у хвилинах: <code>start = hours * 60 + minutes</code> (замість 8 * 60 + 30).`,`У циклі: <code>end = start + length</code>.`,`Виведи початок і кінець через <code>// 60</code> та <code>% 60</code>.`,`Наприкінці тіла: <code>start += length + pause</code>.`],
+k:`lessons = int(input("Скільки уроків? "))
+length = int(input("Тривалість уроку, хв: "))
+pause = ___
+hours = ___
+minutes = ___
+start = hours * 60 + ___
+for n in range(1, lessons + 1):
+    end = start + ___
+    print(f"{n} урок: {start // 60:02d}:{start % 60:02d}–{end // 60:02d}:{end ___ 60:02d}")
+    start += length + ___`},
+8:{p:[`Запитай запас павербанка: <code>bank = int(input(...))</code>.`,`У циклі після <code>hours += 1</code> — <code>if charge &lt;= 20 and bank &gt; 0:</code>.`,`У цій гілці: заряд +30, запас −30, виведи рядок із «→ підзарядка».`,`В <code>else</code> — звичайний рядок години.`],
+k:`charge = int(input("Заряд телефона, %: "))
+use = int(input("Витрата за годину, %: "))
+bank = ___
+hours = 0
+while charge > 0:
+    charge -= use
+    hours += 1
+    if charge <= 20 and ___ > 0:
+        charge += ___
+        bank -= ___
+        print(f"Година {hours}: {charge - 30} % → підзарядка: {charge} %")
+    else:
+        print(f"Година {hours}: {charge} %")
+print("Телефон протримався", hours, "год")`},
+9:{p:[`Після <code>end_fill()</code> підніми перо, перейди в точку всередині (<code>goto</code>), опусти перо.`,`Задай жовту заливку й <code>begin_fill()</code>.`,`Цикл на 5 повторів: <code>forward</code> і <code>right(144)</code>.`,`<code>end_fill()</code>.`],
+k:`# ... багатокутник без змін ...
+t.end_fill()
+t.penup()
+t.goto(side / 4, side / 2)
+t.___()
+t.fillcolor("___")
+t.begin_fill()
+for i in range(___):
+    t.forward(side / 2)
+    t.right(___)
+t.___()`},
+10:{p:[`Перед <code>window = Tk()</code> створи функцію <code>switch()</code>.`,`У ній: якщо текст напису «ВІЛЬНО» — зміни на «ЙДЕ УРОК» і червоний фон, інакше — назад.`,`Перед <code>mainloop()</code> додай кнопку «Змінити» з <code>command=switch</code> (без дужок).`],
+k:`from tkinter import *
+
+def switch():
+    if board.cget("text") == "___":
+        board.config(text="ЙДЕ УРОК", bg="___")
+    else:
+        board.config(text="ВІЛЬНО", bg="___")
+
+window = Tk()
+window.title("Кабінет 21")
+window.geometry("320x220")
+board = Label(window, text="ВІЛЬНО", font=("Arial", 36, "bold"), bg="green", fg="white")
+board.pack(expand=True, fill=BOTH)
+Button(window, text="Змінити", command=___).pack(pady=10)
+window.mainloop()`},
+11:{p:[`У <code>to_ms</code> на початку перевір порожнє поле: <code>if entry.get() == "":</code>.`,`Скопіюй функцію й назви копію <code>to_kmh</code>: множ на 3.6 і зміни одиниці в тексті.`,`Додай другу кнопку з <code>command=to_kmh</code>.`],
+k:`def to_ms():
+    if entry.get() == "":
+        result.config(text="Введи швидкість")
+    else:
+        speed = float(entry.get())
+        result.config(text=f"{speed} км/год = {round(speed / 3.6, 1)} м/с")
+
+def to_kmh():
+    if entry.get() == ___:
+        result.config(text="___")
+    else:
+        speed = float(entry.get())
+        result.config(text=f"{speed} м/с = {round(speed ___ 3.6, 1)} км/год")
+
+# ... вікно й поле без змін ...
+Button(window, text="км/год → м/с", command=to_ms).pack()
+Button(window, text="м/с → км/год", command=___).pack()`},
+12:{p:[`Створи три змінні <code>BooleanVar()</code> — robots, printing, games.`,`Додай три <code>Checkbutton</code> у рядок 2 (column 0, 1, 2).`,`У функції збирай назви обраних секцій у рядок <code>sections</code>.`,`Якщо <code>sections == ""</code> — попроси обрати, інакше виведи підсумок.`],
+k:`def register():
+    name = name_entry.get()
+    sections = ""
+    if robots.get():
+        sections += "робототехніка "
+    if printing.get():
+        sections += "___ "
+    if ___.get():
+        sections += "створення ігор "
+    if sections == ___:
+        result.config(text="Обери хоча б одну секцію")
+    else:
+        result.config(text=f"{name}, {grade.get()}: {sections}")
+
+# ... ім'я та перемикачі без змін ...
+robots = BooleanVar()
+printing = ___
+games = ___
+Checkbutton(window, text="Робототехніка", variable=robots).grid(row=2, column=0)
+Checkbutton(window, text="3D-друк", variable=___).grid(row=2, column=___)
+Checkbutton(window, text="Створення ігор", variable=___).grid(row=2, column=___)`},
+13:{p:[`Функція <code>move()</code>: <code>button.place(x=randint(...), y=randint(...))</code>.`,`У <code>catch()</code> після оновлення напису виклич <code>move()</code>.`,`Функція <code>restart(event)</code>: рахунок 0, напис «Очки: 0», <code>move()</code>.`,`Замість <code>button.place(x=200, ...)</code> виклич <code>move()</code>, а пробіл прив'яжи: <code>window.bind("&lt;space&gt;", restart)</code>.`],
+k:`score = 0
+
+def move():
+    button.place(x=randint(0, 420), y=randint(40, ___))
+
+def catch():
+    global score
+    score += 1
+    score_label.config(text=f"Очки: {score}")
+    ___()
+
+def restart(event):
+    global score
+    score = ___
+    score_label.config(text="Очки: 0")
+    move()
+
+# ... вікно й напис без змін ...
+button = Button(window, text="Лови!", command=catch)
+___()
+window.bind("<space>", ___)
+window.mainloop()`},
+14:{p:[`У функцію <code>bar</code> додай напис над стовпчиком: <code>create_text(x + 30, 240 - votes * 10, text=votes)</code>.`,`Функція <code>build()</code>: прочитай три числа з полів, знайди <code>best = max(a, b, c)</code>.`,`Очисти полотно <code>canvas.delete("all")</code> і намалюй три стовпчики: золотий, якщо голосів стільки, скільки в переможця.`,`Створи три <code>Entry</code> і кнопку «Побудувати» з <code>command=build</code>.`],
+k:`def build():
+    a = int(entry1.get())
+    b = int(___.get())
+    c = int(___.get())
+    best = max(a, b, c)
+    canvas.delete("___")
+    if a == best:
+        bar(40, a, "Кібертигри", "gold")
+    else:
+        bar(40, a, "Кібертигри", "skyblue")
+    # так само для b (x=150, "Байт") і c (x=260, "Піксель")
+
+entry1 = Entry(window, width=5)
+entry1.pack()
+# ... ще два поля entry2 і entry3 ...
+Button(window, text="Побудувати", command=___).pack()`},
+15:{p:[`Створи праву ракетку біля правого краю: <code>right = canvas.create_rectangle(W - 32, ...)</code>.`,`У функції <code>move</code> додай ще два if: <code>"Up"</code> і <code>"Down"</code>.`,`Межі: верх ракетки — <code>canvas.coords(...)[1]</code>, низ — <code>[3]</code>. Рух угору лише якщо верх &gt; 0, униз — якщо низ &lt; H.`],
+k:`def move(event):
+    if event.keysym == "w" and canvas.coords(left)[1] > 0:
+        canvas.move(left, 0, -20)
+    if event.keysym == "s" and canvas.coords(left)[3] < ___:
+        canvas.move(left, 0, 20)
+    if event.keysym == "Up" and canvas.coords(right)[___] > 0:
+        canvas.move(right, 0, -20)
+    if event.keysym == "___" and canvas.coords(right)[3] < H:
+        canvas.move(___, 0, 20)
+
+# ...
+right = canvas.create_rectangle(W - 32, H / 2 - 40, W - 20, H / 2 + 40, fill="white")`},
+16:{p:[`Створи змінні рахунку <code>left_score = 0</code>, <code>right_score = 0</code> і додай їх у <code>global</code>.`,`Ракетки: <code>hits = canvas.find_overlapping(x1, y1, x2, y2)</code>; якщо в hits є left — летимо вправо швидше, якщо right — вліво.`,`Гол: якщо <code>x1 &lt;= 0</code> — очко правому, якщо <code>x2 &gt;= W</code> — лівому; м'яч у центр (<code>canvas.coords(ball, ...)</code>).`,`Онови табло <code>itemconfig</code>.`],
+k:`left_score = 0
+right_score = 0
+
+def game():
+    global dx, dy, left_score, right_score
+    canvas.move(ball, dx, dy)
+    x1, y1, x2, y2 = canvas.coords(ball)
+    if y1 <= 0 or y2 >= H:
+        dy = -dy
+    hits = canvas.find_overlapping(x1, y1, x2, y2)
+    if left in hits:
+        dx = abs(dx) * 1.1
+    if ___ in hits:
+        dx = -abs(dx) * ___
+    if x1 <= 0:
+        right_score += 1
+        canvas.coords(ball, W / 2 - 8, H / 2 - 8, W / 2 + 8, H / 2 + 8)
+    if x2 >= ___:
+        left_score += ___
+        canvas.coords(ball, W / 2 - 8, H / 2 - 8, W / 2 + 8, H / 2 + 8)
+    canvas.itemconfig(board, text=f"{left_score} : {___}")
+    window.after(20, game)`}
+};
+LESSONS.forEach((l,i)=>{const h=HX[i];if(!h)return;l.hx={p:h.p,k:h.k};if(h.ch&&l.ch)h.ch.forEach((t,j)=>{if(l.ch[j])l.ch[j][2]=t})});
