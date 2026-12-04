@@ -640,3 +640,16 @@ def game():
     window.after(20, game)`}
 };
 LESSONS.forEach((l,i)=>{const h=HX[i];if(!h)return;l.hx={p:h.p,k:h.k};if(h.ch&&l.ch)h.ch.forEach((t,j)=>{if(l.ch[j])l.ch[j][2]=t})});
+
+/* Для вчителя: відеоуроки Pi-stacja UA до тем курсу. v: [id відео, назва, [перший, останній урок] або [] — поза програмою] */
+const TV={pl:'PLk9k-DHb7prYCjkfBuZTEsNrmSRvxD8EB',t:'Графічне програмування',v:[
+ ['SbE8UPcQlG4','Вкладені розгалуження в Python',[5,6]],
+ ['uoFW66-IR1Y','Вкладені цикли в Python',[7,8]],
+ ['ED-pe7w5Bpg','Модулі в Python',[9,9]],
+ ['9xEJQ685pcY','Графічне програмування. Модуль turtle',[9,9]],
+ ['WPvFW5meDfc','Вікно в модулі turtle',[9,9]],
+ ['KtP8SDu0CZI','Координати в модулі turtle',[9,9]],
+ ['JdWUq0BXe_Y','Графічний інтерфейс. Модуль tkinter',[10,10]],
+ ['2w6ZsuSzyqY','Елементи керування в модулі tkinter',[11,12]],
+ ['mjTD7pvqUYc','Події та обробники подій у модулі tkinter',[13,14]],
+ ['7_t-dg4TlgE','Ігровий проєкт мовою Python',[15,16]]]};
