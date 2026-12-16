@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вікторина на Python: проєкт з tkinter — Python, 8 клас</title>
+<meta name="description" content="Вікторина на Python: проєкт з tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 8 клас.">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Вікторина на Python: проєкт з tkinter — Python, 8 клас">
+<meta property="og:description" content="Вікторина на Python: проєкт з tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 8 клас.">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236f8ad6'/%3E%3Cstop offset='1' stop-color='%2394a9e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 10c-9 0-11 3-11 7v6h12v3H15c-5 0-8 4-8 10s3 10 8 10h5v-7c0-5 3-8 8-8h11c4 0 7-3 7-7v-7c0-4-4-7-14-7z' fill='%23fff'/%3E%3Cpath d='M32 54c9 0 11-3 11-7v-6H31v-3h18c5 0 8-4 8-10s-3-10-8-10h-5v7c0 5-3 8-8 8H25c-4 0-7 3-7 7v7c0 4 4 7 14 7z' fill='%23f0c75e'/%3E%3Ccircle cx='27' cy='16' r='2.2' fill='%236f8ad6'/%3E%3Ccircle cx='37' cy='48' r='2.2' fill='%236f8ad6'/%3E%3C/svg%3E">
+<link href="https://fonts.cdnfonts.com/css/fixel-display" rel="stylesheet">
+<style>:root{--bg:#f4f5fa;--sf:#fff;--sf2:#fbfcff;--tx:#23242e;--mu:#5f6276;--bd:rgba(60,64,100,.16);--ac:#4f6cc4;--on:#fff;--ac2:#a87c16;--ok:#2f8a71;--er:#c0455a;--ed:#f7f8fc;--cn:#f7f8fc;--mint:#8fd1bd;--gold:#f0c75e;--c-b:#16897f;--c-s:#2a8450;--c-k:#7a4fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1d23;--sf:#24272f;--sf2:#2a2d36;--tx:#e6e7ef;--mu:#a3a5b7;--bd:rgba(255,255,255,.12);--ac:#8fa6ee;--on:#1b1d23;--ac2:#f0c96a;--ok:#6fcbb8;--er:#ff8a9a;--ed:#181a1f;--cn:#181a1f;--c-b:#5ed4c8;--c-s:#8fd9a8;--c-k:#c4a7ff}}
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 "Fixel Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:780px;margin:0 auto;padding:0 18px}a{color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:16px 0}.top a{text-decoration:none}.top .b{font-weight:700;color:var(--tx);flex:1}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.18;letter-spacing:-.015em;margin:18px 0 6px}h2{font-size:23px;line-height:1.3;margin:38px 0 10px}h3{font-size:18px;margin:24px 0 6px}
+.n{color:var(--mu);margin:0 0 20px}code,kbd{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.9em;background:var(--bd);border-radius:5px;padding:1px 5px}
+pre{margin:10px 0 18px;padding:14px;background:var(--ed);border:1px solid var(--bd);border-radius:12px;overflow:auto;font-size:15px;line-height:1.55;tab-size:4}pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{border:1px solid var(--bd);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--bd)}td code{white-space:normal;overflow-wrap:anywhere}.tw{overflow-x:auto}
+.gd{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin:16px 0}.gd svg{width:100%;height:auto;display:block;fill:none}.gd p{margin:0}
+.ide{margin:14px 0;padding:11px 15px;border-radius:12px;border:1px dashed var(--mu);background:var(--sf2)}
+.go{margin:38px 0 0;padding:20px;border:1px solid var(--bd);border-radius:16px;background:var(--sf)}.go h2{margin:0 0 6px}.go p{margin:0 0 16px}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none}.btn:hover{filter:brightness(1.07)}
+.pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
+ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
+@media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Вікторина на Python: проєкт з tkinter","description":"Вікторина на Python: проєкт з tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/uroky/"},{"@type":"ListItem","position":3,"name":"Вікторина на Python: проєкт з tkinter","item":"https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html"}]}]}</script>
+</head>
+<body><div class="w">
+<header class="top"><a class="b" href="../">Python з нуля · 8 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
+<main>
+<h1>Вікторина на Python: проєкт з tkinter</h1>
+<p class="n">Урок 13. Проєкт: вікторина у вікні</p>
+<p>Проєкт теми поєднує логічні вирази, розгалуження й перемикачі. Спершу план:</p>
+<ol><li><b>Дані.</b> Кожне питання — окрема змінна <code>StringVar</code>. Значення <code>value</code> кожного перемикача — це варіант відповіді.</li>
+<li><b>Інтерфейс.</b> Розмітка <code>grid</code>: рядок з питанням (на три стовпці), під ним рядок із трьома перемикачами.</li>
+<li><b>Логіка.</b> Функція кнопки рахує бали: <code>score = 0</code>, далі для кожного питання <code>if q1.get() == "правильна": score += 1</code>.</li>
+<li><b>Результат.</b> Розгалуження <code>if/elif/else</code> за кількістю балів дає оцінку.</li></ol>
+<p>Порожнє значення <code>StringVar(value="")</code> означає, що жоден перемикач ще не обрано.</p>
+<p>Змінна <code>score</code> створюється всередині функції — тому після кожного кліку підрахунок починається з нуля, а <code>global</code> не потрібен.</p>
+<h2>Команди</h2>
+<div class="tw"><table><tbody><tr><td><code>q1 = StringVar(value=&quot;&quot;)</code></td><td>Змінна питання, нічого не обрано.</td></tr>
+<tr><td><code>Radiobutton(w, text=&quot;print&quot;, variable=q1, value=&quot;print&quot;)</code></td><td>Варіант відповіді.</td></tr>
+<tr><td><code>if q1.get() == &quot;print&quot;:</code></td><td>Чи обрано правильну відповідь.</td></tr>
+<tr><td><code>score += 1</code></td><td>Додати бал.</td></tr>
+<tr><td><code>elif score == 2:</code></td><td>Наступна межа оцінки.</td></tr>
+<tr><td><code>q1.set(&quot;&quot;)</code></td><td>Скинути вибір.</td></tr></tbody></table></div>
+<h2>Приклад коду</h2>
+<h3>Одне питання</h3><p>Перемикачі, кнопка й перевірка однієї відповіді.</p><pre><code>from tkinter import *
+
+def check():
+    if planet.get() == &quot;Марс&quot;:
+        result.config(text=&quot;Правильно!&quot;, fg=&quot;green&quot;)
+    else:
+        result.config(text=&quot;Ні, це Марс&quot;, fg=&quot;red&quot;)
+
+window = Tk()
+window.title(&quot;Космос&quot;)
+planet = StringVar(value=&quot;&quot;)
+Label(window, text=&quot;Яку планету називають червоною?&quot;).grid(row=0, column=0, columnspan=3)
+Radiobutton(window, text=&quot;Венера&quot;, variable=planet, value=&quot;Венера&quot;).grid(row=1, column=0)
+Radiobutton(window, text=&quot;Марс&quot;, variable=planet, value=&quot;Марс&quot;).grid(row=1, column=1)
+Radiobutton(window, text=&quot;Юпітер&quot;, variable=planet, value=&quot;Юпітер&quot;).grid(row=1, column=2)
+Button(window, text=&quot;Перевірити&quot;, command=check).grid(row=2, column=0, columnspan=3, pady=8)
+result = Label(window, text=&quot;&quot;)
+result.grid(row=3, column=0, columnspan=3)
+window.mainloop()</code></pre>
+<h2>Розбір прикладів</h2>
+<div class="tw"><table><tbody><tr><td><code>planet = StringVar(value=&quot;&quot;)</code></td><td>Спочатку жоден перемикач не обрано.</td></tr>
+<tr><td><code>if planet.get() == &quot;Марс&quot;:</code></td><td>Порівнюємо обране значення з правильним.</td></tr>
+<tr><td><code>fg=&quot;green&quot;</code></td><td>Колір тексту: правильно — зелений, неправильно — червоний.</td></tr></tbody></table></div>
+<h2>Часті помилки</h2>
+<ul><li>Один знак <code>=</code> в умові — SyntaxError.</li>
+<li>Дужки в <code>command=check()</code> — функція спрацює одразу, а кнопка мовчатиме.</li>
+<li>Один <code>StringVar</code> на два питання — вибір в одному питанні скидає інше.</li>
+<li><code>score = 0</code> поза функцією без <code>global</code> — помилка або бали накопичуються.</li></ul>
+<section class="go"><h2>Завдання</h2><p>У школі Тиждень інформатики. На перервах біля кабінету стоїть ноутбук із вікториною: обираєш відповіді, натискаєш «Перевірити» — і бачиш свій результат. Студія робить цю вікторину.</p><a class="btn" href="../#urok-13">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="checkbutton-radiobutton-tkinter.html" rel="prev">← Прапорці та перемикачі tkinter: Checkbutton і Radiobutton</a><a href="tsykl-for-python.html" rel="next">Цикл for у Python: range і лічильник →</a></nav>
+</main>
+</div></body>
+</html>
