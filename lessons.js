@@ -5,10 +5,10 @@ const COURSE={g:8,key:'lpy:',url:'https://whyuxavier.github.io/learn-python-8/',
  stages:[['Старт','start',0,1],['Введення й виведення','data',2,5],['Вікна','win',6,8],['Логіка й розгалуження','logic',9,13],['Цикли','loop',14,18],['Бонус: гра','game',19,22]],qAt:18,
  /* самоперевірка наприкінці розділу: тест відкривається в новій вкладці; k — ключ збереження тесту (зірки) */
  checks:[
-  {at:5,u:'https://whyuxavier.github.io/it-maysternia/apps/terminal/',t:'Термінал: що виведе Python?',d:'print, input, числа й f-рядки',k:'terminal.v1'},
-  {at:8,u:'https://whyuxavier.github.io/it-maysternia/apps/tk-window/',t:'Вікно: що покаже tkinter?',d:'Напис, кнопка, поле й «Купи слона»',k:'tk-window.v1'},
-  {at:13,u:'https://whyuxavier.github.io/it-maysternia/apps/kosmoport/',t:'Космопорт: логічний пропуск',d:'and, or і not у логічних виразах',k:'kosmoport.v1'},
-  {at:18,u:'https://whyuxavier.github.io/it-maysternia/apps/loops/',t:'Цикли: що виведе програма?',d:'for, range, while, лічильник і break',k:'loops.v1'}
+  {at:5,u:'https://whyuxavier.github.io/it-maysternia/test/terminal/',t:'Термінал: що виведе Python?',d:'print, input, числа й f-рядки',k:'terminal.v1'},
+  {at:8,u:'https://whyuxavier.github.io/it-maysternia/test/tk-window/',t:'Вікно: що покаже tkinter?',d:'Напис, кнопка, поле й «Купи слона»',k:'tk-window.v1'},
+  {at:13,u:'https://whyuxavier.github.io/it-maysternia/test/spaceport/',t:'Космопорт: логічний пропуск',d:'and, or і not у логічних виразах',k:'kosmoport.v1'},
+  {at:18,u:'https://whyuxavier.github.io/it-maysternia/test/loops/',t:'Цикли: що виведе програма?',d:'for, range, while, лічильник і break',k:'loops.v1'}
  ],
  mk:["перша програма студії", "фарба для кабінету", "анонс для екрана в холі", "генератор бейджів", "калькулятор екскурсії", "чек шкільного буфету", "табло біля кабінету", "конвертер швидкості", "гра «Купи слона»", "електронна бібліотека", "розумний термостат", "допуск до змагань", "реєстрація на фестиваль", "вікторина у вікні", "генератор розкладу", "модель заряду телефона", "емблема гуртка", "таймер для фізкультури", "гра «Вгадай число»", "тренажер реакції", "діаграма голосування", "поле для пінг-понгу", "пінг-понг для двох"]};
 
