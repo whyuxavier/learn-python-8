@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вікторина на Python: проєкт з tkinter — Python, 8 клас</title>
 <meta name="description" content="Вікторина на Python: проєкт з tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 8 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/lesson/13-quiz-project">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Вікторина на Python: проєкт з tkinter — Python, 8 клас">
 <meta property="og:description" content="Вікторина на Python: проєкт з tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 8 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/lesson/13-quiz-project">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-8/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Вікторина на Python: проєкт з tkinter","description":"Вікторина на Python: проєкт з tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/uroky/"},{"@type":"ListItem","position":3,"name":"Вікторина на Python: проєкт з tkinter","item":"https://whyuxavier.github.io/learn-python-8/uroky/viktoryna-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Вікторина на Python: проєкт з tkinter","description":"Вікторина на Python: проєкт з tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 13 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/lesson/13-quiz-project","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/lesson/"},{"@type":"ListItem","position":3,"name":"Вікторина на Python: проєкт з tkinter","item":"https://whyuxavier.github.io/learn-python-8/lesson/13-quiz-project"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 8 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -86,8 +86,8 @@ window.mainloop()</code></pre>
 <li>Дужки в <code>command=check()</code> — функція спрацює одразу, а кнопка мовчатиме.</li>
 <li>Один <code>StringVar</code> на два питання — вибір в одному питанні скидає інше.</li>
 <li><code>score = 0</code> поза функцією без <code>global</code> — помилка або бали накопичуються.</li></ul>
-<section class="go"><h2>Завдання</h2><p>У школі Тиждень інформатики. На перервах біля кабінету стоїть ноутбук із вікториною: обираєш відповіді, натискаєш «Перевірити» — і бачиш свій результат. Студія робить цю вікторину.</p><a class="btn" href="../#urok-13">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="checkbutton-radiobutton-tkinter.html" rel="prev">← Прапорці та перемикачі tkinter: Checkbutton і Radiobutton</a><a href="tsykl-for-python.html" rel="next">Цикл for у Python: range і лічильник →</a></nav>
+<section class="go"><h2>Завдання</h2><p>У школі Тиждень інформатики. На перервах біля кабінету стоїть ноутбук із вікториною: обираєш відповіді, натискаєш «Перевірити» — і бачиш свій результат. Студія робить цю вікторину.</p><a class="btn" href="../#lesson-13-quiz-project">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="12-checkbutton-and-radiobutton" rel="prev">← Прапорці та перемикачі tkinter: Checkbutton і Radiobutton</a><a href="14-for-loop" rel="next">Цикл for у Python: range і лічильник →</a></nav>
 </main>
 </div></body>
 </html>

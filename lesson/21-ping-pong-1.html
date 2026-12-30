@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пінг-понг на Python, частина 1: поле і керування — Python, 8 клас</title>
 <meta name="description" content="Пінг-понг на Python, частина 1: поле і керування: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 21 безкоштовного курсу «Python з нуля», 8 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/uroky/ping-pong-python-1.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/lesson/21-ping-pong-1">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Пінг-понг на Python, частина 1: поле і керування — Python, 8 клас">
 <meta property="og:description" content="Пінг-понг на Python, частина 1: поле і керування: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 21 безкоштовного курсу «Python з нуля», 8 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/uroky/ping-pong-python-1.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/lesson/21-ping-pong-1">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-8/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Пінг-понг на Python, частина 1: поле і керування","description":"Пінг-понг на Python, частина 1: поле і керування: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 21 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/uroky/ping-pong-python-1.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/uroky/"},{"@type":"ListItem","position":3,"name":"Пінг-понг на Python, частина 1: поле і керування","item":"https://whyuxavier.github.io/learn-python-8/uroky/ping-pong-python-1.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Пінг-понг на Python, частина 1: поле і керування","description":"Пінг-понг на Python, частина 1: поле і керування: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 21 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/lesson/21-ping-pong-1","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/lesson/"},{"@type":"ListItem","position":3,"name":"Пінг-понг на Python, частина 1: поле і керування","item":"https://whyuxavier.github.io/learn-python-8/lesson/21-ping-pong-1"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 8 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -95,8 +95,8 @@ window.mainloop()</code></pre>
 <ul><li>Рухають за назвою кольору чи тексту, а не за номером фігури.</li>
 <li><code>"w"</code> і <code>"W"</code> — різні клавіші: з увімкненим Caps Lock гравець «не рухається».</li>
 <li>Перевірку меж зроблено після <code>move</code> — ракетка встигає вийти за край.</li></ul>
-<section class="go"><h2>Завдання</h2><p>На шкільне свято студія готує гру для двох гравців — «Пінг-понг». Сьогодні — перша частина: поле, ракетки й керування з клавіатури. М'яч і рахунок — на наступному уроці.</p><a class="btn" href="../#urok-21">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="canvas-diahrama-tkinter.html" rel="prev">← Canvas у tkinter: малюємо діаграму</a><a href="ping-pong-python-2.html" rel="next">Пінг-понг на Python, частина 2: м'яч і рахунок →</a></nav>
+<section class="go"><h2>Завдання</h2><p>На шкільне свято студія готує гру для двох гравців — «Пінг-понг». Сьогодні — перша частина: поле, ракетки й керування з клавіатури. М'яч і рахунок — на наступному уроці.</p><a class="btn" href="../#lesson-21-ping-pong-1">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="20-canvas-chart" rel="prev">← Canvas у tkinter: малюємо діаграму</a><a href="22-ping-pong-2" rel="next">Пінг-понг на Python, частина 2: м'яч і рахунок →</a></nav>
 </main>
 </div></body>
 </html>

@@ -1,5 +1,7 @@
 /* Python з нуля · 8 клас — уроки й автоперевірка  */
 /* Налаштування курсу */
+/* назви уроків в адресах, англійською: lesson/2-print і #lesson-2-print; порядок — як у LESSONS */
+const SLUGS=["introduction", "problem-solving-steps", "print", "input-and-variables", "numbers", "canteen-receipt-project", "label-and-button", "entry", "buy-an-elephant", "logical-expressions", "if-elif-else", "complex-conditions", "checkbutton-and-radiobutton", "quiz-project", "for-loop", "while-loop", "turtle", "loops-and-timer", "guess-the-number", "mouse-and-keyboard-events", "canvas-chart", "ping-pong-1", "ping-pong-2"];
 const COURSE={g:8,key:'lpy:',url:'https://whyuxavier.github.io/learn-python-8/',other:{g:9,url:'../learn-python-9/'},
  title:'Основи Python і графічний інтерфейс',zero:true,ver:3,
  stages:[['Старт','start',0,1],['Введення й виведення','data',2,5],['Вікна','win',6,8],['Логіка й розгалуження','logic',9,13],['Цикли','loop',14,18],['Бонус: гра','game',19,22]],qAt:18,

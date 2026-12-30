@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Цикл while у Python — Python, 8 клас</title>
 <meta name="description" content="Цикл while у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 15 безкоштовного курсу «Python з нуля», 8 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/uroky/tsykl-while-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/lesson/15-while-loop">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Цикл while у Python — Python, 8 клас">
 <meta property="og:description" content="Цикл while у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 15 безкоштовного курсу «Python з нуля», 8 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/uroky/tsykl-while-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/lesson/15-while-loop">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-8/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Цикл while у Python","description":"Цикл while у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 15 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/uroky/tsykl-while-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/uroky/"},{"@type":"ListItem","position":3,"name":"Цикл while у Python","item":"https://whyuxavier.github.io/learn-python-8/uroky/tsykl-while-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Цикл while у Python","description":"Цикл while у Python: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 15 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/lesson/15-while-loop","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/lesson/"},{"@type":"ListItem","position":3,"name":"Цикл while у Python","item":"https://whyuxavier.github.io/learn-python-8/lesson/15-while-loop"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 8 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -74,8 +74,8 @@ print(&quot;Сейф відчинено!&quot;)</code></pre>
 <li>Змінну з умови не створено до циклу — NameError.</li>
 <li>Умова «навпаки»: <code>while savings &gt; price</code> не виконається жодного разу.</li>
 <li>Лічильник обнуляється всередині циклу.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Через відключення світла в класі один павербанк на кількох учнів. Треба розуміти, на скільки годин вистачить заряду телефона, якщо підзаряджати його, коли заряд падає. Студія робить програму-модель.</p><a class="btn" href="../#urok-15">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="tsykl-for-python.html" rel="prev">← Цикл for у Python: range і лічильник</a><a href="turtle-python.html" rel="next">turtle у Python: малюємо циклами →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Через відключення світла в класі один павербанк на кількох учнів. Треба розуміти, на скільки годин вистачить заряду телефона, якщо підзаряджати його, коли заряд падає. Студія робить програму-модель.</p><a class="btn" href="../#lesson-15-while-loop">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="14-for-loop" rel="prev">← Цикл for у Python: range і лічильник</a><a href="16-turtle" rel="next">turtle у Python: малюємо циклами →</a></nav>
 </main>
 </div></body>
 </html>

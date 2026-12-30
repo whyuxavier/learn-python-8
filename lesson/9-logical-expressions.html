@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Логічні вирази в Python: and, or, not — Python, 8 клас</title>
 <meta name="description" content="Логічні вирази в Python: and, or, not: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 8 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/uroky/lohichni-vyrazy-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-8/lesson/9-logical-expressions">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Логічні вирази в Python: and, or, not — Python, 8 клас">
 <meta property="og:description" content="Логічні вирази в Python: and, or, not: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 8 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/uroky/lohichni-vyrazy-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-8/lesson/9-logical-expressions">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-8/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Логічні вирази в Python: and, or, not","description":"Логічні вирази в Python: and, or, not: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/uroky/lohichni-vyrazy-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/uroky/"},{"@type":"ListItem","position":3,"name":"Логічні вирази в Python: and, or, not","item":"https://whyuxavier.github.io/learn-python-8/uroky/lohichni-vyrazy-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Логічні вирази в Python: and, or, not","description":"Логічні вирази в Python: and, or, not: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 9 безкоштовного курсу «Python з нуля», 8 клас.","url":"https://whyuxavier.github.io/learn-python-8/lesson/9-logical-expressions","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 8 клас","url":"https://whyuxavier.github.io/learn-python-8/","description":"Теорія всіх уроків Python для 8 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 8 клас","item":"https://whyuxavier.github.io/learn-python-8/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-8/lesson/"},{"@type":"ListItem","position":3,"name":"Логічні вирази в Python: and, or, not","item":"https://whyuxavier.github.io/learn-python-8/lesson/9-logical-expressions"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 8 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -84,8 +84,8 @@ print(&quot;Можна кататися:&quot;, can_ride)</code></pre>
 <li><code>true</code> з малої літери — NameError. Правильно <code>True</code>.</li>
 <li>Порівняння тексту з числом: <code>input()</code> повертає рядок, тож <code>"5" &gt; 3</code> — помилка. Перетвори через <code>int()</code>.</li>
 <li>Плутанина <code>and</code> і <code>or</code>: «і квиток, і без боргів» — це <code>and</code>.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Шкільна бібліотека переходить на електронний облік. Бібліотекарка просить студію: програма має відповісти «так» чи «ні» на три питання — чи є в учня читацький квиток, чи не забагато книжок на руках і чи можна видати ще одну.</p><a class="btn" href="../#urok-9">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="kupy-slona-python.html" rel="prev">← «Купи слона» на Python: практична робота з tkinter</a><a href="if-elif-else-python.html" rel="next">Розгалуження в Python: if, elif, else →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Шкільна бібліотека переходить на електронний облік. Бібліотекарка просить студію: програма має відповісти «так» чи «ні» на три питання — чи є в учня читацький квиток, чи не забагато книжок на руках і чи можна видати ще одну.</p><a class="btn" href="../#lesson-9-logical-expressions">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="8-buy-an-elephant" rel="prev">← «Купи слона» на Python: практична робота з tkinter</a><a href="10-if-elif-else" rel="next">Розгалуження в Python: if, elif, else →</a></nav>
 </main>
 </div></body>
 </html>
